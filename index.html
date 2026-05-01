@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>shadesby.mahie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #fef9f6 0%, #faf6f3 50%, #f5ede5 100%);
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Grain texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/></filter><rect width="100" height="100" fill="%23f5f5f5" filter="url(%23noise)" opacity="0.03"/></svg>');
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Animated gradient blobs */
+        .blob {
+            position: fixed;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            mix-blend-mode: multiply;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #f9d5e5 0%, #eeac99 100%);
+            top: -100px;
+            left: -100px;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .blob-2 {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #fce4ec 0%, #e0c3fc 100%);
+            bottom: -50px;
+            right: -50px;
+            animation: float-reverse 30s infinite ease-in-out;
+        }
+
+        .blob-3 {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #fff9c4 0%, #f9d5e5 100%);
+            top: 50%;
+            right: -80px;
+            animation: float 28s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30px, -50px) rotate(90deg); }
+            50% { transform: translate(-20px, 20px) rotate(180deg); }
+            75% { transform: translate(50px, 30px) rotate(270deg); }
+        }
+
+        @keyframes float-reverse {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-30px, 50px) rotate(-90deg); }
+            50% { transform: translate(20px, -20px) rotate(-180deg); }
+            75% { transform: translate(-50px, -30px) rotate(-270deg); }
+        }
+
+        /* Content wrapper */
+        .content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Titles */
+        .title {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: clamp(3rem, 10vw, 5rem);
+            font-weight: 600;
+            color: #4a4a4a;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .subtitle {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 300;
+            color: #a89a8f;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .tagline {
+            font-size: clamp(0.875rem, 3vw, 1.125rem);
+            font-weight: 400;
+            color: #b8a99a;
+            letter-spacing: 1px;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cursor glow effect */
+        .cursor-glow {
+            position: fixed;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 177, 180, 0.3) 0%, rgba(245, 177, 180, 0) 70%);
+            box-shadow: 0 0 60px rgba(245, 177, 180, 0.2), inset 0 0 30px rgba(245, 177, 180, 0.1);
+            pointer-events: none;
+            z-index: 5;
+            filter: blur(30px);
+            will-change: transform;
+        }
+
+        /* Ripple effect */
+        @keyframes ripple {
+            0% {
+                transform: scale(0);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .ripple-effect {
+            position: fixed;
+            border-radius: 50%;
+            border: 2px solid #d4a5a5;
+            pointer-events: none;
+            z-index: 8;
+            animation: ripple 0.8s ease-out;
+        }
+
+        /* Mobile & Responsive */
+        @media (max-width: 768px) {
+            .title {
+                margin-bottom: 15px;
+            }
+
+            .subtitle {
+                margin-bottom: 25px;
+                letter-spacing: 2px;
+            }
+
+            .tagline {
+                letter-spacing: 0.5px;
+            }
+        }
+
+        /* Smooth transitions */
+        * {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Import Playfair Display font */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap');
+    </style>
+</head>
+<body>
+    <!-- Animated gradient blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Cursor glow effect -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- Main content -->
+    <div class="content">
+        <h1 class="title">shadesby.mahie</h1>
+        <p class="subtitle">Coming Soon</p>
+        <p class="tagline">Handmade art,made with love 💗</p>
+    </div>
+
+    <script>
+        // Cursor glow tracking
+        const cursorGlow = document.getElementById('cursorGlow');
+        let mouseX = 0;
+        let mouseY = 0;
+        let glowX = 0;
+        let glowY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        // Smooth animation loop for cursor glow
+        function updateGlowPosition() {
+            glowX += (mouseX - glowX) * 0.1;
+            glowY += (mouseY - glowY) * 0.1;
+            
+            cursorGlow.style.transform = `translate(calc(-50% + ${glowX}px), calc(-50% + ${glowY}px))`;
+            
+            requestAnimationFrame(updateGlowPosition);
+        }
+
+        updateGlowPosition();
+
+        // Hide glow when mouse leaves window
+        document.addEventListener('mouseleave', () => {
+            cursorGlow.style.opacity = '0';
+        });
+
+        document.addEventListener('mouseenter', () => {
+            cursorGlow.style.opacity = '1';
+        });
+
+        // Mobile touch ripple effect
+        document.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            createRipple(touch.clientX, touch.clientY);
+        });
+
+        // Desktop click ripple effect (optional, for desktop users)
+        document.addEventListener('click', (e) => {
+            createRipple(e.clientX, e.clientY);
+        });
+
+        function createRipple(x, y) {
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple-effect';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            document.body.appendChild(ripple);
+
+            // Remove ripple after animation completes
+            setTimeout(() => ripple.remove(), 800);
+        }
+
+        // Enhance performance
+        cursorGlow.style.willChange = 'transform';
+    </script>
+</body>
+</html>
